@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Yatik &amp; Anshika — Royal Wedding Invitation</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: {
+              DEFAULT: '#8E1B1B',
+              deep: '#6F1111',
+              dark: '#4F0B0B',
+              soft: '#A52828'
+            },
+            olive: {
+              DEFAULT: '#232B1E',
+              deep: '#1B2317',
+              light: '#333F2C'
+            },
+            brass: {
+              DEFAULT: '#C9A24B',
+              bright: '#E3C77F',
+              dark: '#9A7428'
+            },
+            ivory: {
+              DEFAULT: '#FBF7F0',
+              warm: '#F2E9D8',
+              cream: '#FFFDF9'
+            },
+            lotus: {
+              DEFAULT: '#C76D84',
+              deep: '#8E3E53',
+              soft: '#E3A4B3'
+            }
+          },
+          fontFamily: {
+            cinzel: ['"Cinzel Decorative"', '"Playfair Display"', 'serif'],
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+            display: ['"Playfair Display"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            deva: ['"Noto Serif Devanagari"', 'serif'],
+            sans: ['"Poppins"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --crimson: #8E1B1B;
+      --crimson-deep: #6F1111;
+      --olive: #232B1E;
+      --olive-deep: #1B2317;
+      --brass: #C9A24B;
+      --brass-bright: #E3C77F;
+      --ivory: #FBF7F0;
+      --lotus: #C76D84;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(201, 162, 75, 0.12), transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(142, 27, 27, 0.25), transparent 45%),
+        #131910;
+      color: #2B1810;
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+    }
+
+    /* Mobile-first Pichwai Frame Container */
+    .invitation-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: #232B1E;
+      background-image:
+        radial-gradient(rgba(201, 162, 75, 0.22) 1.4px, transparent 1.4px),
+        radial-gradient(rgba(201, 162, 75, 0.12) 1.4px, transparent 1.4px);
+      background-size: 46px 46px;
+      background-position: 0 0, 23px 23px;
+      position: relative;
+      box-shadow: 0 0 70px rgba(0, 0, 0, 0.75);
+      border-left: 1px solid rgba(201, 162, 75, 0.35);
+      border-right: 1px solid rgba(201, 162, 75, 0.35);
+      overflow-x: hidden;
+    }
+
+    /* Textured Crimson Velvet Card Surface */
+    .crimson-velvet {
+      background-color: #7D1616;
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(165, 40, 40, 0.55) 0%, transparent 65%),
+        radial-gradient(circle at 10% 80%, rgba(79, 11, 11, 0.65) 0%, transparent 55%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+    }
+
+    /* Falling Rose & Lotus Petals Canvas */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Antique Brass Shimmer Text */
+    .brass-text-shimmer {
+      background: linear-gradient(110deg, #B38A35 12%, #E3C77F 36%, #FFF1C2 50%, #C9A24B 68%, #9A7428 92%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 5.5s linear infinite;
+    }
+
+    @keyframes goldShimmer {
+      to { background-position: 220% center; }
+    }
+
+    /* Gentle Bell Sway */
+    .bell-sway-left {
+      transform-origin: top center;
+      animation: bellSwayLeft 5.2s ease-in-out infinite;
+    }
+    .bell-sway-right {
+      transform-origin: top center;
+      animation: bellSwayRight 5.8s ease-in-out infinite;
+    }
+    @keyframes bellSwayLeft {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+    @keyframes bellSwayRight {
+      0%, 100% { transform: rotate(2.5deg); }
+      50% { transform: rotate(-2.5deg); }
+    }
+
+    /* Screen Reveal Animations */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- SCREEN 1: 3D Book Cover ---------- */
+    .book-stage {
+      perspective: 1600px;
+      width: 100%;
+      max-width: 316px;
+      height: 455px;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .book-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .book-inside-right {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px 14px 14px 6px;
+      background: linear-gradient(155deg, #FBF7F0 0%, #EFE2C8 100%);
+      border: 3px solid #C9A24B;
+      box-shadow: inset 14px 0 28px rgba(35, 43, 30, 0.28), 0 22px 45px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .book-cover-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px 14px 14px 6px;
+      background:
+        radial-gradient(circle at 50% 42%, #9A1E1E 0%, #731313 58%, #4F0B0B 100%);
+      border: 2.5px solid #C9A24B;
+      box-shadow:
+        inset 12px 0 20px rgba(0, 0, 0, 0.48),
+        inset 0 0 0 7px #232B1E,
+        inset 0 0 0 9px rgba(227, 199, 127, 0.72),
+        0 24px 50px rgba(0, 0, 0, 0.68);
+      transform-origin: left center;
+      transition: transform 1.45s cubic-bezier(0.25, 0.85, 0.35, 1), box-shadow 1.2s ease;
+      transform-style: preserve-3d;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 20px;
+    }
+
+    .book-spine {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 18px;
+      background: linear-gradient(90deg, #1B2317 0%, #2D3826 55%, #171E13 100%);
+      border-right: 1px solid rgba(227, 199, 127, 0.48);
+      border-radius: 6px 0 0 6px;
+      pointer-events: none;
+    }
+
+    .book-container.open .book-cover-front {
+      transform: rotateY(-148deg);
+      box-shadow: -15px 15px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .pulse-glow {
+      animation: pulseGlow 2.6s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(227, 199, 127, 0.5);
+        transform: translateY(0);
+      }
+      50% {
+        box-shadow: 0 0 22px 6px rgba(227, 199, 127, 0.28);
+        transform: translateY(-2px);
+      }
+    }
+
+    /* ---------- Ornate Double Brass Border ---------- */
+    .pichwai-panel {
+      border: 2px solid #C9A24B;
+      box-shadow:
+        inset 0 0 0 5px rgba(35, 43, 30, 0.28),
+        inset 0 0 0 6.5px rgba(227, 199, 127, 0.6),
+        0 18px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    /* ---------- SCREEN 3: Pull-to-Reveal Scroll ---------- */
+    .scroll-rod {
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #F3DC9E 0%, #C9A24B 44%, #8B651D 84%, #E3C77F 100%);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.45);
+      position: relative;
+      z-index: 5;
+    }
+    .scroll-rod::before,
+    .scroll-rod::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 28px;
+      border-radius: 8px;
+      background: radial-gradient(circle at 35% 30%, #F8E5B2, #9A7428);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+    }
+    .scroll-rod::before { left: -10px; }
+    .scroll-rod::after { right: -10px; }
+
+    .scroll-paper {
+      overflow: hidden;
+      transition: max-height 0.12s linear;
+      background:
+        linear-gradient(180deg, rgba(111, 17, 17, 0.1) 0%, #FBF7F0 10%, #F5ECDA 90%, rgba(111, 17, 17, 0.1) 100%);
+      border-left: 3px solid #C9A24B;
+      border-right: 3px solid #C9A24B;
+      box-shadow: inset 0 10px 20px rgba(35, 43, 30, 0.08), inset 0 -10px 20px rgba(35, 43, 30, 0.08);
+    }
+
+    .tassel-handle {
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+    .tassel-handle:active {
+      cursor: grabbing;
+      transform: scale(1.06);
+    }
+
+    /* Soundwave bars for floating music button */
+    .sound-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2.5px;
+      height: 16px;
+    }
+    .sound-bars span {
+      width: 3px;
+      background: #E3C77F;
+      border-radius: 2px;
+      height: 5px;
+      transition: height 0.2s ease;
+    }
+    .music-playing .sound-bars span:nth-child(1) { animation: soundBar 0.8s ease-in-out infinite 0.0s; }
+    .music-playing .sound-bars span:nth-child(2) { animation: soundBar 0.8s ease-in-out infinite 0.2s; }
+    .music-playing .sound-bars span:nth-child(3) { animation: soundBar 0.8s ease-in-out infinite 0.4s; }
+    .music-playing .sound-bars span:nth-child(4) { animation: soundBar 0.8s ease-in-out infinite 0.1s; }
+
+    @keyframes soundBar {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+
+    /* Toast Notification */
+    #toast-msg {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s ease;
+      z-index: 60;
+    }
+    #toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Falling Rose & Lotus Petals Canvas -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Centered Mobile-First Royal Invitation Container -->
+  <main class="invitation-shell">
+
+    <!-- Persistent Hanging Antique Brass Temple Bells (Left & Right Corners) -->
+    <div class="pointer-events-none select-none fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 flex justify-between px-2">
+      <!-- Left Brass Bell -->
+      <svg class="w-11 h-24 bell-sway-left drop-shadow-xl" viewBox="0 0 48 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="24" y1="0" x2="24" y2="54" stroke="#C9A24B" stroke-width="2" stroke-dasharray="3 2"/>
+        <!-- Decorative Peacock / Lotus ring -->
+        <circle cx="24" cy="54" r="6" fill="#9A7428" stroke="#E3C77F" stroke-width="1.2"/>
+        <!-- Bell Dome -->
+        <path d="M12 86 C12 70 16 60 24 58 C32 60 36 70 36 86 L41 92 H7 L12 86 Z" fill="url(#brassBellGrad)" stroke="#E3C77F" stroke-width="1"/>
+        <ellipse cx="24" cy="92" rx="17" ry="3.5" fill="#7D5C1B"/>
+        <circle cx="24" cy="96" r="3.2" fill="#E3C77F"/>
+        <defs>
+          <linearGradient id="brassBellGrad" x1="8" y1="60" x2="40" y2="92" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8C6720"/>
+            <stop offset="45%" stop-color="#E3C77F"/>
+            <stop offset="100%" stop-color="#6B4C12"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <!-- Right Brass Bell -->
+      <svg class="w-11 h-24 bell-sway-right drop-shadow-xl" viewBox="0 0 48 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="24" y1="0" x2="24" y2="54" stroke="#C9A24B" stroke-width="2" stroke-dasharray="3 2"/>
+        <circle cx="24" cy="54" r="6" fill="#9A7428" stroke="#E3C77F" stroke-width="1.2"/>
+        <path d="M12 86 C12 70 16 60 24 58 C32 60 36 70 36 86 L41 92 H7 L12 86 Z" fill="url(#brassBellGradR)" stroke="#E3C77F" stroke-width="1"/>
+        <ellipse cx="24" cy="92" rx="17" ry="3.5" fill="#7D5C1B"/>
+        <circle cx="24" cy="96" r="3.2" fill="#E3C77F"/>
+        <defs>
+          <linearGradient id="brassBellGradR" x1="8" y1="60" x2="40" y2="92" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8C6720"/>
+            <stop offset="45%" stop-color="#E3C77F"/>
+            <stop offset="100%" stop-color="#6B4C12"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- =====================================================
+         SCREEN 1: Interactive 3D Book Cover
+    ====================================================== -->
+    <section id="screen-1" class="relative min-h-[96vh] flex flex-col items-center justify-center px-6 py-10 text-ivory">
+      <!-- Top Lotus Motif -->
+      <svg class="w-36 h-16 mb-3 opacity-90" viewBox="0 0 180 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M90 10 C80 28 74 44 90 58 C106 44 100 28 90 10Z" fill="#6D2E3B" stroke="#E3C77F" stroke-width="1.3"/>
+        <path d="M90 58 C70 50 56 38 48 22 C66 26 79 38 90 58Z" fill="#5D2430" stroke="#C9A24B" stroke-width="1.2"/>
+        <path d="M90 58 C110 50 124 38 132 22 C114 26 101 38 90 58Z" fill="#5D2430" stroke="#C9A24B" stroke-width="1.2"/>
+        <path d="M90 58 C62 58 40 50 24 38 C46 38 68 46 90 58Z" fill="#471C25" stroke="#C9A24B" stroke-width="1.1"/>
+        <path d="M90 58 C118 58 140 50 156 38 C134 38 112 46 90 58Z" fill="#471C25" stroke="#C9A24B" stroke-width="1.1"/>
+        <circle cx="90" cy="64" r="2.2" fill="#E3C77F"/>
+      </svg>
+
+      <p class="font-deva tracking-[0.14em] text-sm text-brass-bright mb-6 text-center">
+        ॥ श्री गणेशाय नमः ॥
+      </p>
+
+      <!-- 3D Book Stage -->
+      <div class="book-stage">
+        <div id="wedding-book" class="book-container" role="button" tabindex="0" aria-label="Tap the book to open the wedding invitation">
+          <!-- Inside Right Page (revealed when book opens) -->
+          <div class="book-inside-right">
+            <p class="text-[10px] uppercase tracking-[0.26em] text-olive/80 font-sans mb-2">Royal Wedding Invitation</p>
+            <div class="w-16 h-[1px] bg-brass mb-4"></div>
+            <p class="font-deva text-lg text-crimson font-semibold">॥ शुभ विवाह ॥</p>
+            <h2 class="font-script text-5xl text-crimson my-3 leading-tight">Yatik &amp; Anshika</h2>
+            <p class="font-serif italic text-base text-crimson-deep">25th January 2027</p>
+            <p class="font-sans text-[10px] tracking-widest uppercase text-olive mt-4">Chandausi, Uttar Pradesh</p>
+            <div class="w-20 h-[1px] bg-brass mt-5 mb-4"></div>
+            <p class="text-xs font-sans text-olive/70">Opening invitation...</p>
+          </div>
+
+          <!-- Front Embossed Cover -->
+          <div class="book-cover-front">
+            <div class="book-spine"></div>
+
+            <!-- Top flourish -->
+            <div class="w-full text-center pl-2">
+              <p class="font-cinzel tracking-[0.2em] text-[10px] text-brass-bright uppercase">Shubh Vivah</p>
+              <div class="flex items-center justify-center gap-2 mt-1.5">
+                <span class="h-[1px] w-10 bg-brass/70"></span>
+                <span class="text-brass-bright text-xs">✦</span>
+                <span class="h-[1px] w-10 bg-brass/70"></span>
+              </div>
+            </div>
+
+            <!-- Intricate Brass SVG Ganesh Emblem -->
+            <div class="flex flex-col items-center pl-2">
+              <div class="w-28 h-28 rounded-full border border-brass-bright/70 flex items-center justify-center bg-olive-deep/65 shadow-inner mb-4">
+                <svg class="w-20 h-20" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="60" cy="60" r="52" stroke="#E3C77F" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.75"/>
+                  <path d="M60 18 L66 30 L74 24 L70 36 L60 33 L50 36 L46 24 L54 30 Z" fill="#E3C77F"/>
+                  <path d="M36 44 C20 38 14 54 22 70 C28 80 38 78 42 70" stroke="#E3C77F" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M84 44 C100 38 106 54 98 70 C92 80 82 78 78 70" stroke="#E3C77F" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M40 44 C40 34 80 34 80 44 C82 58 76 68 68 74" stroke="#FBF7F0" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M40 44 C38 58 44 68 52 74" stroke="#FBF7F0" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M57 52 C55 68 55 82 65 89 C73 94 82 90 80 82 C78 76 70 78 69 83" stroke="#E3C77F" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+                  <path d="M55 43 Q60 47 65 43" stroke="#F6E0A2" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="60" cy="40" r="2" fill="#E3C77F"/>
+                  <ellipse cx="49" cy="52" rx="3" ry="1.8" fill="#FBF7F0"/>
+                  <ellipse cx="71" cy="52" rx="3" ry="1.8" fill="#FBF7F0"/>
+                  <path d="M36 98 Q48 88 60 98 Q72 88 84 98" stroke="#E3C77F" stroke-width="2" stroke-linecap="round" fill="none"/>
+                  <path d="M44 102 Q60 110 76 102" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                </svg>
+              </div>
+
+              <!-- Monogram -->
+              <p class="font-cinzel text-3xl tracking-[0.2em] brass-text-shimmer font-bold">Y &amp; A</p>
+              <p class="font-serif italic text-brass-bright/95 text-base mt-1">Yatik &amp; Anshika</p>
+            </div>
+
+            <!-- Bottom date ribbon -->
+            <div class="w-full text-center pl-2">
+              <div class="flex items-center justify-center gap-2 mb-1.5">
+                <span class="h-[1px] w-8 bg-brass/70"></span>
+                <span class="text-brass-bright text-[10px]">❖</span>
+                <span class="h-[1px] w-8 bg-brass/70"></span>
+              </div>
+              <p class="font-sans text-[10px] tracking-[0.26em] text-brass-bright/90 uppercase">25 · 01 · 2027</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompt Button -->
+      <button id="open-book-btn" class="mt-9 px-8 py-3 rounded-full bg-gradient-to-r from-[#B8903D] via-[#E3C77F] to-[#B8903D] text-olive-deep font-sans font-semibold text-xs uppercase tracking-[0.2em] pulse-glow shadow-xl">
+        Tap the book to open
+      </button>
+    </section>
+
+    <!-- =====================================================
+         SCREEN 2: "॥ शुभ विवाह ॥" Hero Invitation
+    ====================================================== -->
+    <section id="screen-2" class="relative px-4 py-12 reveal-on-scroll">
+      <div class="crimson-velvet pichwai-panel rounded-2xl px-4 py-9 text-center text-ivory relative overflow-hidden">
+        <!-- Top Lotus Crest -->
+        <svg class="w-28 h-12 mx-auto mb-3 opacity-90" viewBox="0 0 160 66" fill="none">
+          <path d="M80 6 C72 22 68 38 80 50 C92 38 88 22 80 6Z" fill="#C76D84" fill-opacity="0.8" stroke="#E3C77F" stroke-width="1.2"/>
+          <path d="M80 50 C62 42 48 32 40 18 C58 22 70 34 80 50Z" fill="#8E3E53" stroke="#C9A24B" stroke-width="1.1"/>
+          <path d="M80 50 C98 42 112 32 120 18 C102 22 90 34 80 50Z" fill="#8E3E53" stroke="#C9A24B" stroke-width="1.1"/>
+        </svg>
+
+        <!-- Ornate Ivory Arch Card Inside -->
+        <div class="relative mx-auto max-w-[368px] rounded-t-[185px] rounded-b-xl bg-ivory text-olive-deep pt-12 pb-9 px-5 border-[3px] border-brass shadow-2xl">
+          <div class="absolute inset-2 rounded-t-[175px] rounded-b-lg border border-brass/70 pointer-events-none"></div>
+
+          <!-- Sacred Heading -->
+          <p class="font-deva text-crimson font-bold text-2xl tracking-wide mb-1">॥ शुभ विवाह ॥</p>
+          <div class="flex items-center justify-center gap-2 mb-5">
+            <span class="h-[1px] w-10 bg-brass"></span>
+            <span class="text-lotus-deep text-xs">❀</span>
+            <span class="h-[1px] w-10 bg-brass"></span>
+          </div>
+
+          <!-- Groom Block -->
+          <div class="mb-4">
+            <h1 class="font-script text-[48px] leading-[1.05] text-crimson drop-shadow-sm">Yatik Varshney</h1>
+            <p class="font-serif text-[14px] text-olive/85 mt-1.5 leading-relaxed">
+              Grandson of<br/>
+              <span class="font-semibold text-olive-deep">Shri Subhash Chandra Varshney</span> &amp; <span class="font-semibold text-olive-deep">Shrimati Rajkumari Varshney</span>
+            </p>
+            <p class="font-serif text-[14px] text-olive/85 mt-1 leading-relaxed">
+              Son of<br/>
+              <span class="font-semibold text-olive-deep">Mr. Sharad Varshney</span> &amp; <span class="font-semibold text-olive-deep">Mrs. Anju Varshney</span>
+            </p>
+          </div>
+
+          <!-- Ampersand Divider -->
+          <div class="flex items-center justify-center gap-3 my-3">
+            <span class="h-[1px] w-12 bg-brass/80"></span>
+            <span class="font-script text-3xl text-brass-dark">&amp;</span>
+            <span class="h-[1px] w-12 bg-brass/80"></span>
+          </div>
+
+          <!-- Bride Block -->
+          <div class="mb-5">
+            <h2 class="font-script text-[48px] leading-[1.05] text-crimson drop-shadow-sm">Anshika Vijay</h2>
+            <p class="font-serif text-[14px] text-olive/85 mt-1.5 leading-relaxed">
+              Granddaughter of<br/>
+              <span class="font-semibold text-olive-deep">Lt. Shri Prem Shankar Varshney</span> &amp; <span class="font-semibold text-olive-deep">Shrimati Rambeti Devi</span>
+            </p>
+            <p class="font-serif text-[14px] text-olive/85 mt-1 leading-relaxed">
+              Daughter of<br/>
+              <span class="font-semibold text-olive-deep">Mr. Nirupam Vijay</span> &amp; <span class="font-semibold text-olive-deep">Mrs. Bhawna</span>
+            </p>
+            <p class="font-sans text-[10px] uppercase tracking-[0.22em] text-lotus-deep font-semibold mt-1.5">from Chandausi</p>
+          </div>
+
+          <div class="w-24 h-[1px] bg-brass mx-auto my-4"></div>
+
+          <!-- Invitation Line -->
+          <p class="font-serif italic text-crimson-deep text-[17px] leading-relaxed px-2">
+            request the pleasure of your company at their wedding
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCREEN 3: "Save the Date — Pull to Reveal" Scroll
+    ====================================================== -->
+    <section id="screen-3" class="relative px-4 py-12 reveal-on-scroll">
+      <div class="text-center mb-6">
+        <p class="font-sans text-[10px] uppercase tracking-[0.28em] text-brass-bright font-medium mb-1">A Royal Announcement</p>
+        <h2 class="font-cinzel text-2xl brass-text-shimmer font-bold">Save the Date</h2>
+        <p class="font-serif italic text-base text-ivory/85 mt-1">Drag the tassel down to unroll the scroll</p>
+      </div>
+
+      <!-- Royal Scroll Container -->
+      <div class="max-w-[360px] mx-auto relative">
+        <!-- Top Brass Rod -->
+        <div class="scroll-rod"></div>
+
+        <!-- Unrolling Parchment Area -->
+        <div id="scroll-paper" class="scroll-paper mx-2" style="max-height: 36px;">
+          <div id="scroll-content" class="px-5 py-8 text-center">
+            <p class="font-sans text-[10px] uppercase tracking-[0.24em] text-olive/75 mb-2">Mark Your Calendar</p>
+            <p class="font-display text-2xl text-crimson font-bold leading-snug">Monday</p>
+            <p class="font-cinzel text-2xl text-brass-dark font-bold my-1.5">25th January 2027</p>
+            <p class="font-sans text-xs uppercase tracking-[0.2em] text-crimson-deep font-semibold mt-1">2:00 PM Onwards</p>
+
+            <div class="flex items-center justify-center gap-2 my-4">
+              <span class="h-[1px] w-10 bg-brass"></span>
+              <span class="text-crimson text-xs">✦</span>
+              <span class="h-[1px] w-10 bg-brass"></span>
+            </div>
+
+            <p class="font-sans text-[10px] uppercase tracking-[0.22em] text-lotus-deep font-semibold mb-1">Wedding Venue</p>
+            <p class="font-serif font-semibold text-lg text-olive-deep leading-snug">
+              Shri Varshney Seva Sadan,<br/>
+              Rambagh Dham, Kaithal Road,<br/>
+              Chandausi, Uttar Pradesh
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Brass Rod -->
+        <div class="scroll-rod"></div>
+
+        <!-- Draggable Tassel Handle -->
+        <div id="tassel-wrap" class="flex flex-col items-center -mt-1">
+          <div id="tassel-handle" class="tassel-handle flex flex-col items-center pt-1 pb-2 px-6" role="button" aria-label="Pull down or tap to reveal Save the Date">
+            <div class="w-[3px] h-7 bg-gradient-to-b from-brass-bright to-crimson"></div>
+            <div class="w-4 h-4 rounded-full bg-gradient-to-br from-[#F8E5B2] to-[#9A7428] border border-olive/50 shadow-md -mt-1"></div>
+            <svg class="w-10 h-14 -mt-1 drop-shadow-lg" viewBox="0 0 40 56" fill="none">
+              <path d="M20 0 L8 50 Q20 55 32 50 Z" fill="url(#tasselGrad)"/>
+              <line x1="15" y1="12" x2="12" y2="50" stroke="#E3C77F" stroke-width="0.8" opacity="0.6"/>
+              <line x1="20" y1="10" x2="20" y2="52" stroke="#F8E5B2" stroke-width="0.9" opacity="0.75"/>
+              <line x1="25" y1="12" x2="28" y2="50" stroke="#E3C77F" stroke-width="0.8" opacity="0.6"/>
+              <rect x="13" y="4" width="14" height="5" rx="2" fill="#C9A24B"/>
+              <defs>
+                <linearGradient id="tasselGrad" x1="20" y1="0" x2="20" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#A52828"/>
+                  <stop offset="100%" stop-color="#4F0B0B"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span id="pull-hint" class="font-sans text-[11px] uppercase tracking-[0.2em] text-ivory font-medium mt-1 bg-crimson px-4 py-1.5 rounded-full border border-brass shadow-lg">
+              Pull or Tap to Reveal ↓
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCREEN 4: Live Countdown + Add to Calendar
+    ====================================================== -->
+    <section id="screen-4" class="relative px-4 py-10 reveal-on-scroll">
+      <div class="crimson-velvet pichwai-panel rounded-2xl px-5 py-10 text-ivory text-center">
+        <p class="font-sans text-[10px] uppercase tracking-[0.28em] text-brass-bright mb-1">Counting Down To Forever</p>
+        <h2 class="font-cinzel text-2xl brass-text-shimmer font-bold">The Auspicious Day</h2>
+        <p class="font-serif italic text-base text-ivory/85 mt-1 mb-7">Monday, 25th January 2027 · 2:00 PM IST</p>
+
+        <!-- Countdown Cards Grid -->
+        <div class="grid grid-cols-4 gap-2.5 max-w-[360px] mx-auto mb-8">
+          <div class="rounded-xl border border-brass/80 bg-olive-deep/80 py-3.5 px-1 text-center shadow-lg">
+            <div id="cd-days" class="font-display text-2xl font-bold text-brass-bright tabular-nums">00</div>
+            <div class="font-sans text-[9px] uppercase tracking-[0.16em] text-ivory/75 mt-1">Days</div>
+          </div>
+          <div class="rounded-xl border border-brass/80 bg-olive-deep/80 py-3.5 px-1 text-center shadow-lg">
+            <div id="cd-hours" class="font-display text-2xl font-bold text-brass-bright tabular-nums">00</div>
+            <div class="font-sans text-[9px] uppercase tracking-[0.16em] text-ivory/75 mt-1">Hours</div>
+          </div>
+          <div class="rounded-xl border border-brass/80 bg-olive-deep/80 py-3.5 px-1 text-center shadow-lg">
+            <div id="cd-minutes" class="font-display text-2xl font-bold text-brass-bright tabular-nums">00</div>
+            <div class="font-sans text-[9px] uppercase tracking-[0.16em] text-ivory/75 mt-1">Mins</div>
+          </div>
+          <div class="rounded-xl border border-brass/80 bg-olive-deep/80 py-3.5 px-1 text-center shadow-lg">
+            <div id="cd-seconds" class="font-display text-2xl font-bold text-brass-bright tabular-nums">00</div>
+            <div class="font-sans text-[9px] uppercase tracking-[0.16em] text-ivory/75 mt-1">Secs</div>
+          </div>
+        </div>
+
+        <!-- Add to Calendar Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-[330px] mx-auto">
+          <button id="download-ics-btn" class="w-full px-5 py-3 rounded-full bg-gradient-to-r from-[#B8903D] via-[#E3C77F] to-[#B8903D] text-olive-deep font-sans font-semibold text-xs uppercase tracking-[0.16em] shadow-lg hover:brightness-105 transition">
+            Add to Calendar
+          </button>
+          <a id="gcal-link" target="_blank" rel="noopener noreferrer"
+             href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Yatik+%26+Anshika+Wedding+Ceremony&dates=20270125T083000Z/20270125T163000Z&details=Wedding+Ceremony+%26+Reception+of+Yatik+Varshney+%26+Anshika+Vijay&location=Shri+Varshney+Seva+Sadan,+Rambagh+Dham,+Kaithal+Road,+Chandausi,+Uttar+Pradesh"
+             class="w-full text-center px-5 py-3 rounded-full border border-brass-bright/80 text-brass-bright font-sans font-medium text-xs uppercase tracking-[0.16em] hover:bg-brass/15 transition">
+            Google Calendar
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCREEN 5: "Grand Reception" & Invited By Card
+    ====================================================== -->
+    <section id="screen-5" class="relative px-4 py-10 reveal-on-scroll">
+      <div class="crimson-velvet pichwai-panel rounded-2xl px-5 py-10 text-center text-ivory relative overflow-hidden">
+        <!-- Corner Lotus Garlands -->
+        <svg class="absolute top-0 left-3 w-8 h-28 opacity-85 pointer-events-none" viewBox="0 0 32 110" fill="none">
+          <line x1="16" y1="0" x2="16" y2="76" stroke="#FBF7F0" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="16" cy="18" r="3" fill="#FBF7F0"/>
+          <circle cx="16" cy="36" r="3" fill="#FBF7F0"/>
+          <circle cx="16" cy="54" r="3" fill="#FBF7F0"/>
+          <path d="M16 68 C10 78 6 88 16 100 C26 88 22 78 16 68Z" fill="#C76D84" stroke="#E3C77F" stroke-width="0.9"/>
+        </svg>
+        <svg class="absolute top-0 right-3 w-8 h-28 opacity-85 pointer-events-none" viewBox="0 0 32 110" fill="none">
+          <line x1="16" y1="0" x2="16" y2="76" stroke="#FBF7F0" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="16" cy="18" r="3" fill="#FBF7F0"/>
+          <circle cx="16" cy="36" r="3" fill="#FBF7F0"/>
+          <circle cx="16" cy="54" r="3" fill="#FBF7F0"/>
+          <path d="M16 68 C10 78 6 88 16 100 C26 88 22 78 16 68Z" fill="#C76D84" stroke="#E3C77F" stroke-width="0.9"/>
+        </svg>
+
+        <p class="font-sans text-[10px] uppercase tracking-[0.28em] text-brass-bright mb-2">Join Us In Celebration</p>
+        <h2 class="font-cinzel text-2xl brass-text-shimmer tracking-wider font-bold uppercase">Grand Reception</h2>
+
+        <div class="flex items-center justify-center gap-2 my-4">
+          <span class="h-[1px] w-10 bg-brass/80"></span>
+          <span class="text-lotus-soft text-sm">❀</span>
+          <span class="h-[1px] w-10 bg-brass/80"></span>
+        </div>
+
+        <p class="font-display text-xl text-ivory tracking-wide">25 JANUARY 2027</p>
+        <p class="font-sans text-xs uppercase tracking-[0.22em] text-brass-bright mt-1">Monday · 2:00 PM Onwards</p>
+
+        <p class="font-serif text-lg text-ivory/95 mt-5 leading-relaxed">
+          Shri Varshney Seva Sadan,<br/>
+          Rambagh Dham, Kaithal Road,<br/>
+          Chandausi, Uttar Pradesh
+        </p>
+
+        <p class="font-serif italic text-brass-bright text-base mt-3">Lunch &amp; blessings to follow</p>
+
+        <div class="w-24 h-[1px] bg-brass/60 mx-auto my-7"></div>
+
+        <!-- Invited by — Our Elders -->
+        <div class="mb-6">
+          <p class="font-sans text-[10px] uppercase tracking-[0.26em] text-brass-bright font-semibold mb-2">Invited By — Our Elders</p>
+          <p class="font-serif text-[17px] text-ivory leading-relaxed">
+            Shri Subhash Chandra Varshney<br/>
+            Shri Pravesh Chandra Varshney<br/>
+            Shri Piyush Chandra Varshney
+          </p>
+        </div>
+
+        <!-- With Love -->
+        <div>
+          <p class="font-sans text-[10px] uppercase tracking-[0.26em] text-brass-bright font-semibold mb-2">With Love</p>
+          <p class="font-serif text-[17px] text-ivory leading-relaxed">
+            Shivani - Vikas<br/>
+            Mukta - Saurav<br/>
+            Devam Varshney
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCREEN 6: "How to Reach"
+    ====================================================== -->
+    <section id="screen-6" class="relative px-4 pt-6 pb-20 reveal-on-scroll">
+      <div class="text-center mb-6">
+        <p class="font-sans text-[10px] uppercase tracking-[0.28em] text-brass-bright font-medium mb-1">Venue Location</p>
+        <h2 class="font-cinzel text-2xl brass-text-shimmer font-bold">How to Reach</h2>
+      </div>
+
+      <!-- Stylised Vintage Map Card -->
+      <div class="bg-ivory pichwai-panel rounded-2xl p-4 shadow-2xl">
+        <div class="relative rounded-xl overflow-hidden border border-brass bg-[#EFE5D2] h-48 flex items-center justify-center">
+          <svg class="absolute inset-0 w-full h-full opacity-80" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" fill="none">
+            <path d="M-20 40 Q120 90 200 60 T420 110" stroke="#FBF7F0" stroke-width="10"/>
+            <path d="M-20 40 Q120 90 200 60 T420 110" stroke="#C9A24B" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <path d="M80 -10 Q140 100 180 210" stroke="#FBF7F0" stroke-width="8"/>
+            <path d="M290 -10 Q250 110 210 210" stroke="#FBF7F0" stroke-width="7"/>
+            <circle cx="200" cy="95" r="46" stroke="#8E1B1B" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <circle cx="200" cy="95" r="24" stroke="#8E1B1B" stroke-opacity="0.32" stroke-width="1.5"/>
+          </svg>
+
+          <!-- Decorative Location Pin -->
+          <div class="relative z-10 flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full bg-crimson text-brass-bright border-2 border-brass shadow-lg flex items-center justify-center animate-bounce">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+              </svg>
+            </div>
+            <span class="mt-2 px-3.5 py-1 rounded-full bg-olive text-brass-bright font-sans text-[10px] uppercase tracking-[0.16em] border border-brass/70 shadow-md">
+              Rambagh Dham, Chandausi
+            </span>
+          </div>
+        </div>
+
+        <!-- Address -->
+        <div class="text-center px-2 py-5">
+          <p class="font-display text-lg text-crimson font-bold">Shri Varshney Seva Sadan</p>
+          <p id="venue-address" class="font-serif text-[16px] text-olive-deep/90 mt-1 leading-relaxed">
+            Shri Varshney Seva Sadan, Rambagh Dham, Kaithal Road, Chandausi, Uttar Pradesh
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <a target="_blank" rel="noopener noreferrer"
+             href="https://www.google.com/maps/search/?api=1&query=Shri+Varshney+Seva+Sadan,+Rambagh+Dham,+Kaithal+Road,+Chandausi,+Uttar+Pradesh"
+             class="flex-1 text-center px-4 py-3 rounded-full bg-crimson text-ivory font-sans text-xs font-medium uppercase tracking-[0.15em] shadow-md hover:bg-crimson-deep transition">
+            Get Directions
+          </a>
+          <button id="copy-address-btn"
+                  class="flex-1 px-4 py-3 rounded-full border border-olive text-olive font-sans text-xs font-medium uppercase tracking-[0.15em] hover:bg-olive/10 transition">
+            Copy Address
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="text-center mt-12">
+        <svg class="w-16 h-8 mx-auto mb-2 opacity-80" viewBox="0 0 120 50" fill="none">
+          <path d="M60 6 C54 18 50 30 60 40 C70 30 66 18 60 6Z" fill="#C76D84" stroke="#E3C77F" stroke-width="1"/>
+          <path d="M60 40 C46 34 36 26 30 16 C44 18 52 28 60 40Z" fill="#8E3E53" stroke="#C9A24B" stroke-width="1"/>
+          <path d="M60 40 C74 34 84 26 90 16 C76 18 68 28 60 40Z" fill="#8E3E53" stroke="#C9A24B" stroke-width="1"/>
+        </svg>
+        <p class="font-script text-4xl brass-text-shimmer">Yatik &amp; Anshika</p>
+        <p class="font-sans text-[10px] uppercase tracking-[0.26em] text-ivory/70 mt-1">With Love &amp; Blessings · 25 January 2027</p>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Floating Shehnai Music Button -->
+  <button id="music-toggle" aria-label="Play or pause soft shehnai music"
+          class="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full bg-gradient-to-br from-[#8E1B1B] to-[#4F0B0B] border-2 border-brass shadow-2xl flex items-center justify-center text-ivory transition-transform active:scale-95">
+    <div id="music-bars" class="sound-bars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="toast-msg" class="px-5 py-2.5 rounded-full bg-olive-deep text-brass-bright border border-brass/80 font-sans text-xs tracking-wide shadow-2xl">
+    Copied!
+  </div>
+
+  <!-- =====================================================
+       JAVASCRIPT: Interactions, Petals, Countdown, Audio
+  ====================================================== -->
+  <script>
+    /* 1. Toast Notification Helper */
+    function showToast(text) {
+      const toast = document.getElementById('toast-msg');
+      toast.textContent = text;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    /* 2. Interactive 3D Book Cover */
+    (function initBook() {
+      const book = document.getElementById('wedding-book');
+      const btn = document.getElementById('open-book-btn');
+      let opened = false;
+
+      function openBook() {
+        if (opened) return;
+        opened = true;
+        book.classList.add('open');
+        btn.textContent = 'Opening Invitation...';
+        btn.classList.remove('pulse-glow');
+
+        // Start background music on this first user gesture (tap on the book)
+        if (typeof startShehnaiAudio === 'function' && !isMusicPlaying) {
+          startShehnaiAudio();
+        }
+
+        setTimeout(() => {
+          document.getElementById('screen-2').scrollIntoView({ behavior: 'smooth' });
+        }, 1250);
+      }
+
+      book.addEventListener('click', openBook);
+      book.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') openBook();
+      });
+      btn.addEventListener('click', openBook);
+    })();
+
+    /* 3. Scroll Reveal Observer */
+    (function initReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+    })();
+
+    /* 4. Pull-to-Reveal Royal Scroll */
+    (function initPullScroll() {
+      const paper = document.getElementById('scroll-paper');
+      const content = document.getElementById('scroll-content');
+      const handle = document.getElementById('tassel-handle');
+      const hint = document.getElementById('pull-hint');
+
+      let isDragging = false;
+      let startY = 0;
+      let currentHeight = 36;
+      let isRevealed = false;
+      const minHeight = 36;
+
+      function getTargetHeight() {
+        return Math.max(260, content.scrollHeight + 12);
+      }
+
+      function revealFull() {
+        isRevealed = true;
+        paper.style.transition = 'max-height 0.7s cubic-bezier(0.22, 1, 0.36, 1)';
+        paper.style.maxHeight = getTargetHeight() + 'px';
+        hint.textContent = 'Date Revealed ✨';
+      }
+
+      function onStart(clientY) {
+        if (isRevealed) return;
+        isDragging = true;
+        startY = clientY;
+        paper.style.transition = 'max-height 0.05s linear';
+      }
+
+      function onMove(clientY) {
+        if (!isDragging || isRevealed) return;
+        const delta = clientY - startY;
+        if (delta > 0) {
+          currentHeight = Math.min(getTargetHeight(), minHeight + delta * 1.4);
+          paper.style.maxHeight = currentHeight + 'px';
+          if (currentHeight > getTargetHeight() * 0.55) {
+            revealFull();
+            isDragging = false;
+          }
+        }
+      }
+
+      function onEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        if (!isRevealed) {
+          if (currentHeight > 110) {
+            revealFull();
+          } else {
+            paper.style.transition = 'max-height 0.45s ease';
+            paper.style.maxHeight = minHeight + 'px';
+          }
+        }
+      }
+
+      handle.addEventListener('mousedown', (e) => onStart(e.clientY));
+      window.addEventListener('mousemove', (e) => onMove(e.clientY));
+      window.addEventListener('mouseup', onEnd);
+
+      handle.addEventListener('touchstart', (e) => onStart(e.touches[0].clientY), { passive: true });
+      window.addEventListener('touchmove', (e) => onMove(e.touches[0].clientY), { passive: true });
+      window.addEventListener('touchend', onEnd);
+
+      handle.addEventListener('click', () => {
+        if (!isRevealed) revealFull();
+      });
+    })();
+
+    /* 5. Live Countdown Timer to 25 Jan 2027, 2:00 PM IST */
+    (function initCountdown() {
+      const target = new Date('2027-01-25T14:00:00+05:30').getTime();
+      const dEl = document.getElementById('cd-days');
+      const hEl = document.getElementById('cd-hours');
+      const mEl = document.getElementById('cd-minutes');
+      const sEl = document.getElementById('cd-seconds');
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+
+      function tick() {
+        const now = Date.now();
+        let diff = Math.max(0, target - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff -= days * (1000 * 60 * 60 * 24);
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        diff -= hours * (1000 * 60 * 60);
+        const mins = Math.floor(diff / (1000 * 60));
+        diff -= mins * (1000 * 60);
+        const secs = Math.floor(diff / 1000);
+
+        dEl.textContent = pad(days);
+        hEl.textContent = pad(hours);
+        mEl.textContent = pad(mins);
+        sEl.textContent = pad(secs);
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    /* 6. Download Calendar Event */
+    document.getElementById('download-ics-btn').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Yatik and Anshika Wedding//EN',
+        'BEGIN:VEVENT',
+        'DTSTART:20270125T083000Z',
+        'DTEND:20270125T163000Z',
+        'SUMMARY:Yatik Varshney & Anshika Vijay - Wedding Ceremony & Reception',
+        'DESCRIPTION:Request the pleasure of your company at the wedding of Yatik Varshney & Anshika Vijay.',
+        'LOCATION:Shri Varshney Seva Sadan, Rambagh Dham, Kaithal Road, Chandausi, Uttar Pradesh',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Yatik-Anshika-Wedding.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Calendar invite downloaded!');
+    });
+
+    /* 7. Copy Address (using document.execCommand for iframe compatibility) */
+    document.getElementById('copy-address-btn').addEventListener('click', () => {
+      const addr = document.getElementById('venue-address').innerText.trim();
+      const temp = document.createElement('textarea');
+      temp.value = addr;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied!');
+      } catch (err) {
+        showToast('Please copy manually');
+      }
+      document.body.removeChild(temp);
+    });
+
+    /* 8. Falling Rose & Lotus Petals Canvas */
+    (function initPetals() {
+      const canvas = document.getElementById('petals-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h;
+
+      function resize() {
+        w = canvas.width = Math.min(window.innerWidth, 480);
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const colors = ['#C76D84', '#E3A4B3', '#8E3E53', '#E3C77F', '#A52828'];
+      const petals = Array.from({ length: 18 }, () => ({
+        x: Math.random() * 480,
+        y: Math.random() * window.innerHeight,
+        r: 4 + Math.random() * 4,
+        speedY: 0.55 + Math.random() * 0.85,
+        speedX: Math.random() * 0.5 - 0.25,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.025,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 0.4 + Math.random() * 0.35
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of petals) {
+          p.y += p.speedY;
+          p.x += Math.sin(p.angle) * 0.55 + p.speedX;
+          p.angle += p.spin;
+          if (p.y > h + 15) {
+            p.y = -15;
+            p.x = Math.random() * w;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    /* 9. Background Music (MP3 File)
+       Primary: music.mp3 in the same folder as index.html
+       Fallback: hosted copy, used if the local file is missing */
+    const MUSIC_SOURCES = [
+      'music.mp3',
+      'https://justsurreallove.vercel.app/assets/music.mp3'
+    ];
+    const MUSIC_VOLUME = 0.6;
+
+    let bgAudio = null;
+    let musicSrcIndex = 0;
+    let isMusicPlaying = false;
+
+    function getBgAudio() {
+      if (bgAudio) return bgAudio;
+      bgAudio = new Audio();
+      bgAudio.loop = true;
+      bgAudio.preload = 'auto';
+      bgAudio.volume = MUSIC_VOLUME;
+      bgAudio.src = MUSIC_SOURCES[musicSrcIndex];
+      // If the local file can't be loaded, try the next source
+      bgAudio.addEventListener('error', () => {
+        if (musicSrcIndex < MUSIC_SOURCES.length - 1) {
+          musicSrcIndex++;
+          bgAudio.src = MUSIC_SOURCES[musicSrcIndex];
+          if (isMusicPlaying) bgAudio.play().catch(() => {});
+        } else {
+          console.warn('Background music could not be loaded.');
+          isMusicPlaying = false;
+          updateMusicUI(false);
+        }
+      });
+      return bgAudio;
+    }
+
+    function startShehnaiAudio() {
+      if (isMusicPlaying) return;
+      const audio = getBgAudio();
+      isMusicPlaying = true;
+      updateMusicUI(true);
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch((e) => {
+          console.warn('Audio play blocked until user gesture.', e);
+          isMusicPlaying = false;
+          updateMusicUI(false);
+        });
+      }
+    }
+
+    function stopShehnaiAudio() {
+      isMusicPlaying = false;
+      updateMusicUI(false);
+      if (bgAudio) bgAudio.pause();
+    }
+
+    // Pause when the guest switches tabs / locks the phone, resume on return
+    document.addEventListener('visibilitychange', () => {
+      if (!bgAudio || !isMusicPlaying) return;
+      if (document.hidden) bgAudio.pause();
+      else bgAudio.play().catch(() => {});
+    });
+
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        stopShehnaiAudio();
+        showToast('Music paused');
+      } else {
+        startShehnaiAudio();
+        showToast('Playing music');
+      }
+    }
+
+    function updateMusicUI(playing) {
+      const btn = document.getElementById('music-toggle');
+      if (!btn) return;
+      if (playing) {
+        btn.classList.add('music-playing');
+      } else {
+        btn.classList.remove('music-playing');
+      }
+    }
+
+    document.getElementById('music-toggle').addEventListener('click', toggleMusic);
+  </script>
+</body>
+</html>
